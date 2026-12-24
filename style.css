@@ -86,6 +86,11 @@ h1 .f{padding-left:1.2em;color:var(--azul)}
 .pub ul{margin-top:16px;border-top:2px solid var(--tinta)}
 .pub li{padding:10px 0;border-bottom:1px solid rgba(23,32,58,.25);color:var(--tinta);font-weight:700;font-size:17px;line-height:1.35}
 
+.fotos,.fotos div{display:grid;gap:14px}
+.fotos div{display:flex}
+.fotos img{min-width:0;width:0;border-radius:4px}
+#professor{padding-top:0}
+
 .duo{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(40px,7vw,96px);align-items:center}
 .duo p+p{margin-top:14px}
 .inv{grid-template-columns:.8fr 1fr}
@@ -153,6 +158,7 @@ body{font-size:17px}
 .turma{aspect-ratio:16/10;clip-path:none}
 .pub,.duo,.fim .wrap{grid-template-columns:1fr}
 .pub{gap:36px}
+.fotos div{flex-direction:column}.fotos img{flex:none!important;width:100%}
 .ret{padding:0 0 18px 18px}.ret::before{inset:18px 18px 0 0}
 .gal{columns:2;column-gap:12px}.gal li{margin-bottom:12px;padding:7px 7px 0}.gal figcaption{font-size:15px}
 .fim .wrap{padding:60px 0 0}.fim img{width:250px;margin:0 auto -30px}
