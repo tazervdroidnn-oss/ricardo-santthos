@@ -320,7 +320,7 @@ body{font-size:17px}
 .faq>div:first-child{position:static}
 #lupa .la,#lupa .lp{top:auto;bottom:84px}
 .pe .wrap{flex-direction:column;align-items:flex-start;padding-bottom:50px}}
-@media (max-width:620px){#cursos .cards{grid-template-columns:1fr}.cab.lado{flex-wrap:wrap}}
+@media (max-width:620px){.cab.lado{flex-wrap:wrap}}
 @media (max-width:860px){
 .fim{--v:calc(min(100vw,560px)/1000)}
 .arte{--cx:50%;--cy:calc(100% - 370*var(--v))}
@@ -335,5 +335,36 @@ body{font-size:17px}
 .fim .btn .ic{width:32px;height:32px}
 .adesivo{position:relative;left:auto;top:auto;display:block;width:calc(760*var(--v));margin:34px auto 0}
 }
+/* cursos: quadros cheios, como no site original */
+.cursos{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,1.900vw,28px);margin:0;padding:0;list-style:none}
+.curso{--s:var(--am);grid-column:span 4;display:flex;flex-direction:column;padding:15px;border:3px solid var(--tinta);border-radius:12px;background:#fff;color:var(--corpo);box-shadow:7px 7px 0 var(--s);transition:transform .2s var(--suave),box-shadow .2s var(--suave)}
+.curso:nth-child(1){grid-column:span 5}.curso:nth-child(2){grid-column:span 7}
+.curso:nth-child(even){--s:var(--cia)}
+.qd{position:relative;overflow:hidden;height:clamp(200px,17.500vw,256px);border:3px solid var(--tinta);border-radius:8px}
+.qd img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--suave)}
+.qd b{position:absolute;top:10px;left:10px;padding:3px 10px 4px;border-radius:6px;background:var(--mar);color:#fff;font:italic 900 19px/1.2 "Barlow Condensed",sans-serif}
+.tx{display:flex;flex:1;flex-direction:column;padding:17px 4px 5px}
+.curso h3{color:var(--mar);font:italic 900 clamp(31px,2.500vw,37px)/1 "Barlow Condensed",sans-serif;letter-spacing:0;text-transform:uppercase}
+.curso .tx>p{max-width:62ch;margin:9px 0 17px;font-size:16.500px;font-weight:600;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:auto 0 0;padding:0;list-style:none}
+.tags li{padding:4px 12px;border:2px solid var(--mar);border-radius:99px;color:var(--mar);font-size:13.500px;font-weight:800;line-height:1.35}
+@media (min-width:1041px){.curso:nth-child(6){grid-column:1/-1;flex-direction:row;gap:26px}.curso:nth-child(6) .qd{flex:0 0 57%}.curso:nth-child(6) .tx{justify-content:center}.curso:nth-child(6) .tags{margin-top:0}}
+@media (max-width:1040px){.curso:nth-child(n){grid-column:span 6}}
+@media (max-width:620px){.curso:nth-child(n){grid-column:1/-1}.cursos{padding-right:6px}.qd{height:52vw}}
+@media (hover:hover){.curso:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--s)}.curso:hover .qd img{transform:scale(1.040)}}
+/* recado do professor */
+.recado{position:fixed;right:24px;bottom:92px;z-index:15;width:min(324px,calc(100vw - 40px));padding:18px;border:3px solid var(--tinta);border-radius:18px;background:#fff;color:var(--tinta);box-shadow:6px 6px 0 var(--am);animation:entra .45s var(--suave)}
+.recado[hidden]{display:none}
+.recado p{margin:0}
+.recado button{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--corpo);cursor:pointer}
+.recado button .ic{width:20px;height:20px}
+.de{display:flex;align-items:center;gap:11px;padding-right:34px}
+.de>span{display:grid;flex:none;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--mar);color:#fff;font:400 19px/1 "Kaushan Script",cursive}
+.de b,.de small{display:block;line-height:1.3}.de b{font-size:16.500px;font-weight:800}.de small{margin:0;color:#0d7440;font-size:14px;font-weight:700}
+.recado .fala{margin:14px 0 12px;padding:13px 15px;border-radius:12px;background:#eef2ff;font-size:16.500px;font-weight:600;line-height:1.5}
+.fala svg{width:34px;height:auto;vertical-align:-.05em}
+.recado>a{display:block;padding:13px;border-radius:12px;background:#25d366;color:var(--tinta);font-weight:800;text-align:center;text-decoration:none;transition:background .2s}
+.recado>a:hover{background:#3be07a}
+.recado :focus-visible{outline-color:var(--roy)}
 @media (max-width:359px){.topo .vaz{padding:0 9px;font-size:13px;white-space:nowrap}.topo .marca img{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

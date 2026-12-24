@@ -95,3 +95,17 @@ lupa.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') mostra(atual - 1);
   if (e.key === 'ArrowRight') mostra(atual + 1);
 });
+
+// recado do professor: abre uma vez por visita, 4 s depois de chegar em "Para quem"
+const recado = document.getElementById('recado');
+const fecharRecado = () => { recado.hidden = true; sessionStorage.setItem('recado', '1'); };
+if (!sessionStorage.getItem('recado')) {
+  const chegou = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    chegou.disconnect();
+    setTimeout(() => { recado.hidden = false; }, 4000);
+  });
+  chegou.observe(document.querySelector('#para-quem'));
+}
+recado.querySelector('button').addEventListener('click', fecharRecado);
+recado.querySelector('a').addEventListener('click', fecharRecado);
