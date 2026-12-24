@@ -101,6 +101,7 @@ h1 span{white-space:nowrap;transform-origin:0 100%}
 .hq article:nth-child(odd){clip-path:polygon(0 0,100% 0,calc(100% - var(--c)) 100%,0 100%)}
 .hq article:nth-child(even){margin-left:calc(14px - var(--c));clip-path:polygon(var(--c) 0,100% 0,100% 100%,0 100%)}
 .hq img{width:100%;height:100%;object-fit:cover}
+.hq .cartum{object-position:33% 50%}
 .leg{position:absolute;left:0;bottom:0;width:min(350px,78%);padding:18px 22px 20px;background:var(--papel);color:var(--corpo)}
 .hq article:nth-child(even) .leg{left:auto;right:0}
 .leg h3{font-size:25px;line-height:1.15;letter-spacing:-.02em}
@@ -206,6 +207,7 @@ body{font-size:17px}
 .hq{row-gap:26px}
 .hq article:nth-child(n){width:100%;height:auto;margin:0;clip-path:none}
 .hq img{height:auto;aspect-ratio:16/10}
+.hq .cartum{object-position:10% 50%}
 .hq article:nth-child(n) .leg{position:static;width:auto;padding:16px 18px 18px}
 .turma{aspect-ratio:16/10;clip-path:none}
 .pub,.duo,.fim .wrap{grid-template-columns:1fr}
