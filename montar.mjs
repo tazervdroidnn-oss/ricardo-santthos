@@ -31,7 +31,7 @@ function foto(f, sizes) {
 }
 
 export function montar(modelo, d) {
-  const g = d.geral, tel = String(g.whatsapp ?? '').replace(/\D/g, '');
+  const g = d.geral, seo = g.seoDescricao || `Cursos e oficinas de desenho, mangá, anime, quadrinhos e aquarela para crianças, jovens e adultos em ${g.cidade}, ${g.uf}.`, tel = String(g.whatsapp ?? '').replace(/\D/g, '');
   const oculta = id => !!d[id]?.oculta;
   const wa = m => `https://wa.me/${tel}?text=${encodeURIComponent(m ?? '').replace(/!/g, '%21').replace(/'/g, '%27')}`;
   const contato = wa(g.msgContato);
@@ -49,8 +49,8 @@ export function montar(modelo, d) {
   const obras = lista(ga.fotos).filter(f => enderecoFoto(f?.src ?? ''));
 
   const partes = {
-    titulo: `<title>${txt(g.seoTitulo)}</title>` + (g.seoDescricao ? `\n<meta name="description" content="${atr(g.seoDescricao)}">` : ''),
-    ogtitulo: `<meta property="og:title" content="${atr(g.seoTitulo)}">` + (g.seoDescricao ? `\n<meta property="og:description" content="${atr(g.seoDescricao)}">` : ''),
+    titulo: `<title>${txt(g.seoTitulo)}</title>` + `\n<meta name="description" content="${atr(seo)}">`,
+    ogtitulo: `<meta property="og:title" content="${atr(g.seoTitulo)}">` + `\n<meta property="og:description" content="${atr(seo)}">`,
     nav, 'nav-menu': `${nav}<a ${irInscricao}>Quero me inscrever</a>`,
     acoes: `<a class="btn vaz" href="${wa(g.msgAluno)}" ${FORA}>Área do aluno</a><a class="btn insc" ${irInscricao}>Quero me inscrever${SETA('M6 18 18 6M8 6h10v10')}</a>`,
     local: `${txt(g.cidade)} <i>•</i> ${txt(g.uf)}`,

@@ -78,11 +78,18 @@
   };
 
   document.querySelectorAll('.mv').forEach(mv => {
-    const move = anima(mv.querySelector('.mv-heroi>span'));
+    let move, visivel = false, liberada = false;
+    const monta = () => {
+      if (move === undefined && visivel && liberada) move = anima(mv.querySelector('.mv-heroi>span'));
+      if (move) move(visivel);
+    };
+    // depois da entrada das letras e do voo do mascote, que rodam em CSS com a imagem
+    addEventListener('load', () => setTimeout(() => { liberada = true; monta(); }, 2000));
     new IntersectionObserver(([e]) => {
       mv.classList.toggle('fora', !e.isIntersecting);
       if (e.isIntersecting && e.intersectionRatio >= .25) mv.classList.add('entrou');
-      if (move) move(e.isIntersecting);
+      visivel = e.isIntersecting;
+      monta();
     }, { threshold: [0, .25] }).observe(mv);
   });
 })();

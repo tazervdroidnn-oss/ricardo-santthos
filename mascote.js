@@ -1,8 +1,12 @@
 // Mascote vivo: deforma o desenho original numa malha (WebGL2). Sem WebGL2 ou com
 // movimento reduzido, fica a imagem parada. Pecas em img/mascote-partes.webp.
+// So e montado quando chega perto da tela.
 (() => {
   const caixa = document.getElementById('mascote');
   if (!caixa || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); monta(caixa); } }, { rootMargin: '300px' }).observe(caixa);
+
+  function monta(caixa) {
   const tela = document.createElement('canvas');
   tela.setAttribute('aria-hidden', 'true');
   const gl = tela.getContext('webgl2', { premultipliedAlpha: true });
@@ -179,4 +183,5 @@
     salto = agora;
     if (agora - aceno > 2.6) aceno = agora + .1;
   });
+  }
 })();
