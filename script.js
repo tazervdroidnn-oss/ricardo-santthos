@@ -15,7 +15,7 @@ form.addEventListener('submit', e => {
   const linhas = [['Quem vai estudar', marcadas('quem')], ['Quero aprender', marcadas('o_que')], ['Nível', marcadas('nivel')], ['Meu nome', form.matN.value.trim()]]
     .filter(([, v]) => v).map(([r, v]) => `${r}: ${v}`);
   const msg = ['Olá, professor Ricardo! Vim pelo site da Escola de Desenho e quero me inscrever.', ...linhas, 'Pode me passar turmas, horários e valores?'].join('\n');
-  window.open('https://wa.me/5582991579256?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  window.open(`https://wa.me/${form.dataset.fone}?text=` + encodeURIComponent(msg), '_blank', 'noopener');
 });
 
 document.querySelector('.menu nav').addEventListener('click', e => { if (e.target.closest('a')) e.currentTarget.parentElement.open = false; });

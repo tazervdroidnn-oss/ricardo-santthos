@@ -1,0 +1,620 @@
+{
+ "geral": {
+  "whatsapp": "5582991579256",
+  "instagram": [
+   {
+    "nome": "Prof. Ricardo",
+    "usuario": "ricardosantthos_professor"
+   },
+   {
+    "nome": "Villa da Arte",
+    "usuario": "villadaarte"
+   }
+  ],
+  "escola": "Escola de Desenho e Artes",
+  "rua": "Rua Coronel Antônio da Cruz, 79B",
+  "bairro": "Geraldo Sampaio",
+  "cidade": "São Miguel dos Campos",
+  "uf": "AL",
+  "cnpj": "69.831.824/0001-00",
+  "msgContato": "Olá, professor! Tudo bem? Vim pelo site e gostaria de receber mais informações sobre os cursos de desenho.",
+  "msgDuvida": "Olá, professor! Tenho uma dúvida sobre os cursos de desenho.",
+  "msgAluno": "Olá, professor! Sou aluno da escola e preciso de atendimento.",
+  "seoTitulo": "Ricardo Santthos - Ricardo Santthos Academy",
+  "seoDescricao": ""
+ },
+ "inicio": {
+  "texto": "Cursos e oficinas de desenho para quem está começando ou quer aprimorar seu traço.",
+  "botao": "Falar com o professor"
+ },
+ "cursos": {
+  "oculta": false,
+  "titulo": "Seis jeitos de contar *histórias* com as *mãos*",
+  "texto": "Nos cursos você evolui passo a passo. Nas oficinas, mergulha numa técnica e sai com um trabalho pronto.",
+  "itens": [
+   {
+    "titulo": "Desenho livre",
+    "texto": "A base de tudo: observação, formas, proporção, luz e sombra. É aqui que a mão ganha confiança e o traço fica seu.",
+    "tags": [
+     "Iniciante",
+     "Todas as idades"
+    ],
+    "foto": {
+     "src": "img/desenho-a-grafite-de-uma-arvore-720.webp",
+     "w": 720,
+     "h": 450,
+     "alt": "Desenho colorido de uma árvore e um banco à beira de um lago ao pôr do sol",
+     "srcset": [
+      [
+       "img/desenho-a-grafite-de-uma-arvore-480.webp",
+       480
+      ],
+      [
+       "img/desenho-a-grafite-de-uma-arvore-640.webp",
+       640
+      ],
+      [
+       "img/desenho-a-grafite-de-uma-arvore-720.webp",
+       720
+      ]
+     ],
+     "pos": "50% 85%"
+    }
+   },
+   {
+    "titulo": "Cartum",
+    "texto": "Humor em poucos traços. Exagero, expressão e piada visual para criar personagens que fazem rir e passam uma ideia na hora.",
+    "tags": [
+     "Humor",
+     "Personagens",
+     "Expressões"
+    ],
+    "foto": {
+     "src": "img/personagens-de-cartum-desenhados-a-traco-1000.webp",
+     "w": 1000,
+     "h": 385,
+     "alt": "Personagens de cartum coloridos",
+     "srcset": [
+      [
+       "img/personagens-de-cartum-desenhados-a-traco-480.webp",
+       480
+      ],
+      [
+       "img/personagens-de-cartum-desenhados-a-traco-640.webp",
+       640
+      ],
+      [
+       "img/personagens-de-cartum-desenhados-a-traco-1000.webp",
+       1000
+      ]
+     ],
+     "classe": "cartum"
+    }
+   },
+   {
+    "titulo": "Mangá",
+    "texto": "O estilo japonês dos quadrinhos: olhos, cabelos, expressões, linhas de ação e narrativa em páginas.",
+    "tags": [
+     "Jovens",
+     "Adultos"
+    ],
+    "foto": {
+     "src": "img/personagem-de-manga-de-cabelo-castanho-720.webp",
+     "w": 760,
+     "h": 383,
+     "alt": "Personagem de mangá em preto e branco",
+     "srcset": [
+      [
+       "img/personagem-de-manga-de-cabelo-castanho-360.webp",
+       360
+      ],
+      [
+       "img/personagem-de-manga-de-cabelo-castanho-480.webp",
+       480
+      ],
+      [
+       "img/personagem-de-manga-de-cabelo-castanho-640.webp",
+       640
+      ],
+      [
+       "img/personagem-de-manga-de-cabelo-castanho-720.webp",
+       720
+      ]
+     ],
+     "pos": "42% 30%"
+    }
+   },
+   {
+    "titulo": "Anime",
+    "texto": "Personagens no estilo das animações japonesas: design, poses, cores e aquele brilho que todo fã reconhece.",
+    "tags": [
+     "Fãs de anime",
+     "Personagens"
+    ],
+    "foto": {
+     "src": "img/personagem-de-anime-com-cabelo-verde-720.webp",
+     "w": 720,
+     "h": 450,
+     "alt": "Personagem de anime com cabelo verde espetado",
+     "srcset": [
+      [
+       "img/personagem-de-anime-com-cabelo-verde-360.webp",
+       360
+      ],
+      [
+       "img/personagem-de-anime-com-cabelo-verde-480.webp",
+       480
+      ],
+      [
+       "img/personagem-de-anime-com-cabelo-verde-640.webp",
+       640
+      ],
+      [
+       "img/personagem-de-anime-com-cabelo-verde-720.webp",
+       720
+      ]
+     ],
+     "pos": "50% 30%"
+    }
+   },
+   {
+    "titulo": "Histórias em quadrinhos",
+    "texto": "Roteiro, enquadramento, balões e sequência. Da ideia à página impressa da sua própria HQ.",
+    "tags": [
+     "Roteiro",
+     "Narrativa"
+    ],
+    "foto": {
+     "src": "img/pagina-de-quadrinhos-com-onomatopeias-wham-720.webp",
+     "w": 720,
+     "h": 450,
+     "alt": "Página de quadrinhos com onomatopeias e prédios coloridos",
+     "srcset": [
+      [
+       "img/pagina-de-quadrinhos-com-onomatopeias-wham-360.webp",
+       360
+      ],
+      [
+       "img/pagina-de-quadrinhos-com-onomatopeias-wham-480.webp",
+       480
+      ],
+      [
+       "img/pagina-de-quadrinhos-com-onomatopeias-wham-640.webp",
+       640
+      ],
+      [
+       "img/pagina-de-quadrinhos-com-onomatopeias-wham-720.webp",
+       720
+      ]
+     ],
+     "pos": "50% 30%"
+    }
+   },
+   {
+    "titulo": "Aquarela",
+    "texto": "Água, pigmento e transparência. Mistura de cores, camadas e manchas controladas para pinturas leves e cheias de luz.",
+    "tags": [
+     "Pintura",
+     "Cor",
+     "Relaxante"
+    ],
+    "foto": {
+     "src": "img/pintura-em-aquarela-de-um-guarda-720.webp",
+     "w": 720,
+     "h": 450,
+     "alt": "Aquarela de um guarda-sol colorido na areia da praia",
+     "srcset": [
+      [
+       "img/pintura-em-aquarela-de-um-guarda-480.webp",
+       480
+      ],
+      [
+       "img/pintura-em-aquarela-de-um-guarda-640.webp",
+       640
+      ],
+      [
+       "img/pintura-em-aquarela-de-um-guarda-720.webp",
+       720
+      ]
+     ],
+     "pos": "62% 45%"
+    }
+   }
+  ]
+ },
+ "para-quem": {
+  "oculta": false,
+  "titulo": "Do primeiro rabisco ao portfólio, em *qualquer idade*",
+  "texto": "As aulas se ajustam a quem está aprendendo.",
+  "itens": [
+   {
+    "titulo": "Crianças",
+    "texto": "Aulas leves, que estimulam a imaginação e a autoestima.",
+    "topicos": [
+     "Coordenação motora e concentração",
+     "Personagens e histórias inventadas",
+     "Menos tela, mais mão no lápis"
+    ],
+    "foto": {
+     "src": "img/foto-criancas-640.webp",
+     "w": 1200,
+     "h": 900,
+     "alt": "Menino de óculos azuis e chapéu de palha sorrindo enquanto colore um desenho de fogueira de São João",
+     "srcset": [
+      [
+       "img/foto-criancas-640.webp",
+       640
+      ],
+      [
+       "img/foto-criancas-1200.webp",
+       1200
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Jovens",
+    "texto": "Mangá, anime e HQ com técnica, para sair da cópia e criar personagens próprios.",
+    "topicos": [
+     "Anatomia, poses e expressões",
+     "Primeiras páginas de quadrinho",
+     "Base para portfólio e carreira"
+    ],
+    "foto": {
+     "src": "img/foto-jovens-640.webp",
+     "w": 1200,
+     "h": 900,
+     "alt": "Jovem desenhando a lápis a releitura de uma pintura",
+     "srcset": [
+      [
+       "img/foto-jovens-640.webp",
+       640
+      ],
+      [
+       "img/foto-jovens-1200.webp",
+       1200
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Adultos",
+    "texto": "Para realizar um sonho antigo, relaxar ou retomar o desenho parado há anos.",
+    "topicos": [
+     "Do zero, sem “dom” necessário",
+     "Desenho, quadrinhos e aquarela",
+     "Um momento só seu na semana"
+    ],
+    "foto": {
+     "src": "img/foto-adultos-640.webp",
+     "w": 1200,
+     "h": 900,
+     "alt": "Aluno adulto desenhando a lápis com uma pintura de referência ao lado",
+     "srcset": [
+      [
+       "img/foto-adultos-640.webp",
+       640
+      ],
+      [
+       "img/foto-adultos-1200.webp",
+       1200
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "turmas": {
+  "oculta": false,
+  "titulo": "Nossas *turmas*",
+  "texto": "Cada aluno no seu ritmo, com o professor por perto.",
+  "fotos": [
+   {
+    "src": "img/turma-pinturas-1200.webp",
+    "w": 1200,
+    "h": 622,
+    "alt": "Professor com sete alunos sorrindo; quatro pinturas coloridas nas mãos",
+    "srcset": [
+     [
+      "img/turma-pinturas-600.webp",
+      600
+     ],
+     [
+      "img/turma-pinturas-1200.webp",
+      1200
+     ]
+    ]
+   },
+   {
+    "src": "img/turma-tirinhas-1200.webp",
+    "w": 1200,
+    "h": 722,
+    "alt": "Professor e cinco alunos mostrando folhas com desenhos em quadrinhos",
+    "srcset": [
+     [
+      "img/turma-tirinhas-600.webp",
+      600
+     ],
+     [
+      "img/turma-tirinhas-1200.webp",
+      1200
+     ]
+    ]
+   },
+   {
+    "src": "img/turma-mesa-animada-1200.webp",
+    "w": 1200,
+    "h": 558,
+    "alt": "Crianças sorrindo e acenando em volta da mesa com tintas e lápis",
+    "srcset": [
+     [
+      "img/turma-mesa-animada-600.webp",
+      600
+     ],
+     [
+      "img/turma-mesa-animada-1200.webp",
+      1200
+     ]
+    ]
+   },
+   {
+    "src": "img/turma-jovens-desenhando-1200.webp",
+    "w": 1200,
+    "h": 718,
+    "alt": "Grupo de jovens desenhando em volta da mesa",
+    "srcset": [
+     [
+      "img/turma-jovens-desenhando-600.webp",
+      600
+     ],
+     [
+      "img/turma-jovens-desenhando-1200.webp",
+      1200
+     ]
+    ]
+   },
+   {
+    "src": "img/turma-cadernos-e-canetas-1200.webp",
+    "w": 1200,
+    "h": 671,
+    "alt": "Alunos desenhando em cadernos com canetas coloridas",
+    "srcset": [
+     [
+      "img/turma-cadernos-e-canetas-600.webp",
+      600
+     ],
+     [
+      "img/turma-cadernos-e-canetas-1200.webp",
+      1200
+     ]
+    ]
+   },
+   {
+    "src": "img/turma-mural-1200.webp",
+    "w": 1200,
+    "h": 539,
+    "alt": "Sala de aula com a parede coberta de desenhos dos alunos",
+    "srcset": [
+     [
+      "img/turma-mural-600.webp",
+      600
+     ],
+     [
+      "img/turma-mural-1200.webp",
+      1200
+     ]
+    ]
+   },
+   {
+    "src": "img/turma-varanda-1200.webp",
+    "w": 1200,
+    "h": 540,
+    "alt": "Turma grande desenhando em uma mesa comprida na varanda",
+    "srcset": [
+     [
+      "img/turma-varanda-600.webp",
+      600
+     ],
+     [
+      "img/turma-varanda-1200.webp",
+      1200
+     ]
+    ]
+   }
+  ]
+ },
+ "professor": {
+  "oculta": false,
+  "chamada": "Quem ensina",
+  "nome": "Ricardo Santthos",
+  "paragrafos": [
+   "Professor de artes especializado em mangá, quadrinhos e cartum. Ensina quem quer aprender do zero e quem já desenha e quer ir mais longe.",
+   "Na sala dele ninguém precisa de “dom”. Precisa de lápis, papel, vontade e um professor ao lado mostrando o caminho, traço a traço."
+  ],
+  "foto": {
+   "src": "img/professor-ricardo-sala-1000.webp",
+   "w": 1000,
+   "h": 1050,
+   "alt": "Professor Ricardo Santthos de óculos e camiseta branca, de braços cruzados, ao lado de estantes com livros e quadrinhos",
+   "srcset": [
+    [
+     "img/professor-ricardo-sala-600.webp",
+     600
+    ],
+    [
+     "img/professor-ricardo-sala-1000.webp",
+     1000
+    ]
+   ]
+  }
+ },
+ "videos": {
+  "oculta": false,
+  "titulo": "Veja a aula *na prática*",
+  "texto": "Lápis na mão, papel na mesa e cada um no seu ritmo. Dê o play e conheça o clima das aulas e oficinas.",
+  "botao": "Quero participar",
+  "itens": [
+   {
+    "link": "https://www.instagram.com/reel/DXH8BabCep0/",
+    "titulo": "Evolução a cada traço",
+    "texto": "Alunos em aula: com prática constante, o desenho evolui."
+   },
+   {
+    "link": "https://www.instagram.com/reel/DbwFmeiJ3ES/",
+    "titulo": "Oficina de Mangá",
+    "texto": "Do primeiro esboço à ideia tomando forma, na Villa da Arte."
+   }
+  ]
+ },
+ "galeria": {
+  "oculta": false,
+  "titulo": "Desenhos do *professor*",
+  "texto": "No cavalete, um retrato a grafite. Na mesa, o próximo desenho já começando.",
+  "botao": "Ver mais no Instagram",
+  "fotos": [
+   {
+    "src": "img/professor-desenhando-no-cavalete.webp",
+    "w": 758,
+    "h": 758,
+    "alt": "Professor desenhando à mesa, com um retrato a grafite de um homem barbudo no cavalete"
+   }
+  ]
+ },
+ "galeria-alunos": {
+  "oculta": false,
+  "titulo": "Desenhos dos *alunos*",
+  "texto": "Trabalhos feitos em aula, do primeiro personagem ao retrato sombreado.",
+  "itens": [
+   {
+    "foto": {
+     "src": "img/aluno-retrato-e-personagens.webp",
+     "w": 1000,
+     "h": 900,
+     "alt": "Retrato a grafite, dupla de samurais e palhaços coloridos sobre a mesa"
+    },
+    "legenda": "Retrato e personagens"
+   },
+   {
+    "foto": {
+     "src": "img/aluno-estudo-de-olhos.webp",
+     "w": 1000,
+     "h": 956,
+     "alt": "Estudo de olhos a lápis com sombreado e linhas de construção"
+    },
+    "legenda": "Estudo de olhos"
+   },
+   {
+    "foto": {
+     "src": "img/aluno-retratos-a-lapis.webp",
+     "w": 605,
+     "h": 665,
+     "alt": "Dois rostos femininos desenhados a lápis"
+    },
+    "legenda": "Rostos a lápis"
+   },
+   {
+    "foto": {
+     "src": "img/aluno-expressoes-de-cartum.webp",
+     "w": 688,
+     "h": 768,
+     "alt": "Folha com várias expressões de cartum e um aluno desenhando ao lado"
+    },
+    "legenda": "Expressões de cartum"
+   },
+   {
+    "foto": {
+     "src": "img/aluno-releitura-de-igreja.webp",
+     "w": 940,
+     "h": 880,
+     "alt": "Desenho a lápis de uma igreja ao lado da pintura usada como referência"
+    },
+    "legenda": "Releitura de pintura"
+   },
+   {
+    "foto": {
+     "src": "img/aluno-personagens-de-crianca.webp",
+     "w": 870,
+     "h": 540,
+     "alt": "Aluno segurando dois desenhos: um cachorro e um pinguim"
+    },
+    "legenda": "Primeiros personagens"
+   }
+  ]
+ },
+ "matricula": {
+  "oculta": false,
+  "titulo": "Monte sua inscrição em *30 segundos*",
+  "paragrafos": [
+   "Marque as opções e a mensagem chega pronta no WhatsApp do professor. Ele responde com turmas, horários e valores.",
+   "Nunca desenhou? As turmas começam do básico."
+  ],
+  "quem": [
+   "Criança",
+   "Jovem",
+   "Adulto"
+  ],
+  "aprender": [
+   "Desenho livre",
+   "Cartum",
+   "Mangá",
+   "Anime",
+   "Quadrinhos",
+   "Aquarela",
+   "Ainda não sei"
+  ],
+  "nivel": [
+   "Nunca desenhei",
+   "Rabisco às vezes",
+   "Já desenho e quero evoluir"
+  ]
+ },
+ "duvidas": {
+  "oculta": false,
+  "titulo": "Antes de pegar no *lápis*",
+  "texto": "Não achou sua dúvida aqui?",
+  "botao": "Perguntar ao professor",
+  "itens": [
+   {
+    "pergunta": "Preciso saber desenhar para começar?",
+    "resposta": "Não. As aulas começam do básico: formas, linhas-guia e proporção. O Prof. Ricardo Santthos ensina quem nunca desenhou e quem já desenha e quer evoluir, cada um no seu ritmo."
+   },
+   {
+    "pergunta": "Quais cursos e oficinas a escola oferece?",
+    "resposta": "Desenho livre, cartum, mangá, anime, histórias em quadrinhos e aquarela. Você pode começar por uma modalidade e depois somar outras."
+   },
+   {
+    "pergunta": "As aulas são para qual idade?",
+    "resposta": "Para crianças, jovens e adultos. A linguagem e o ritmo da aula se ajustam a quem está aprendendo. Conte no WhatsApp a idade de quem vai estudar e o professor indica a melhor turma."
+   },
+   {
+    "pergunta": "Qual a diferença entre curso e oficina?",
+    "resposta": "O curso é contínuo: você evolui aula a aula, com uma sequência de conteúdos. A oficina é um mergulho mais curto numa técnica ou tema, como aquarela ou criação de personagem, e você sai com um trabalho pronto."
+   },
+   {
+    "pergunta": "Onde as aulas acontecem?",
+    "resposta": "Na Escola de desenho e artes Ricardo Santthos Academy, que fica na rua Coronel Antônio da Cruz, 79B, Geraldo Sampaio - São Miguel dos Campos - AL. Dias e horários de cada turma são passados pelo WhatsApp (82) 99157-9256."
+   },
+   {
+    "pergunta": "Quanto custam as aulas?",
+    "resposta": "O valor depende da modalidade e do formato (curso ou oficina). Para receber os valores atualizados, chame o professor no WhatsApp (82) 99157-9256 ou use o formulário de inscrição desta página."
+   },
+   {
+    "pergunta": "Que material eu preciso?",
+    "resposta": "Para começar, lápis, borracha e papel já bastam. Conforme o curso, como aquarela, o professor passa a lista de materiais certa, sem gastos desnecessários."
+   },
+   {
+    "pergunta": "Mangá e anime são a mesma coisa?",
+    "resposta": "Não exatamente. Mangá é a história em quadrinhos japonesa, com foco em narrativa e páginas. Anime é a animação japonesa. Os estilos de desenho são parecidos, e nas aulas você aprende os dois: personagens, expressões, poses e cenas."
+   },
+   {
+    "pergunta": "Como faço a inscrição?",
+    "resposta": "Pelo WhatsApp. Use o formulário “Monte sua inscrição” desta página ou toque em “Falar com o professor”: a mensagem chega direto ao Prof. Ricardo Santthos."
+   }
+  ]
+ },
+ "fim": {
+  "oculta": false,
+  "texto": "Conte quem vai estudar e o que quer aprender. A primeira linha a gente traça junto.",
+  "botao": "Falar com o professor"
+ }
+}

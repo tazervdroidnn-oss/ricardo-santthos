@@ -405,3 +405,4 @@ body{font-size:17px}
 @keyframes mv-estala{0%{opacity:0;transform:scale(.3)}35%{opacity:1}to{opacity:0;transform:scale(1.250)}}
 @keyframes mv-flutua{from{transform:none}to{transform:translate(.8%,-2.200%) rotate(1.200deg)}}
 @keyframes mv-brilha{0%{opacity:1;transform:translateX(-150%) skewX(-20deg)}26%,100%{opacity:1;transform:translateX(720%) skewX(-20deg)}}
+.gal.mais{margin-top:clamp(28px,3.5vw,48px)}
