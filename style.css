@@ -103,18 +103,14 @@ h1 span{white-space:nowrap;transform-origin:0 100%}
 .ver{display:inline-flex;align-items:center;gap:calc(8*var(--u));padding:calc(8*var(--u)) 0 calc(5*var(--u));border-bottom:max(2px,calc(4*var(--u))) solid;color:var(--anil);font-size:calc(28*var(--u));font-weight:900;line-height:1.2;text-decoration:none;white-space:nowrap}
 .ver .ic{width:calc(26*var(--u));height:calc(26*var(--u));transition:transform .16s}
 .cena{position:absolute;left:calc(812*var(--u));top:calc(-4*var(--u));width:calc(1074*var(--u))}
-.cena>img{animation:pinta .6s .75s cubic-bezier(.16,1,.3,1) both}
-.cena img{width:100%}
-.voo{position:absolute;inset:0;animation:chega .8s .25s cubic-bezier(.16,1,.3,1) both}
-.voo img{animation:flutua 3.600s 1.1s ease-in-out infinite alternate}
+.cena>.fundo{width:100%;animation:pinta .6s .1s cubic-bezier(.16,1,.3,1) both}
+.cena .mv{position:absolute;left:8%;top:15.500%;width:87.500%}
 .e1,.e2,.e3,.e4,.e5,.e6{animation:entra .5s calc(var(--n)*.12s) cubic-bezier(.16,1,.3,1) both}
 .t2{animation:bate .45s .3s cubic-bezier(.2,.9,.25,1) both}
 .e1{--n:0}.e2{--n:1}.e3{--n:2.500}.e4{--n:5}.e5{--n:7}.e6{--n:8}
 @keyframes entra{from{opacity:0;translate:0 22px}}
 @keyframes pinta{from{opacity:0;scale:.92}}
 @keyframes bate{from{opacity:0;scale:1.22}55%{opacity:1}}
-@keyframes chega{from{opacity:0;transform:translateX(45%) rotate(5deg)}}
-@keyframes flutua{to{transform:translateY(1.300%)}}
 @keyframes risca{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
 @media (hover:hover){
 .hero .btn:hover{transform:translate(-2px,-3px);box-shadow:4px 6px 0 var(--marinho)}
@@ -233,7 +229,8 @@ details[open]:not(.menu) summary::after{background:linear-gradient(var(--tinta),
 .pe{position:relative;padding:calc(var(--rh)*.5 + 34px) 0 44px;background:var(--mar);font-size:16.500px;font-weight:600}
 .pe .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px 40px;text-align:center}
 .pe .marca{order:0;justify-self:center}
-.pe .marca img{width:min(270px,70vw);height:auto}
+.pe .marca .mv{width:min(340px,78vw)}
+.pe .marca .mv img{height:auto}
 .pe address{order:-1}
 .cnpj{grid-column:1/-1;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;letter-spacing:.02em}
 .pe address{font-style:normal}
@@ -266,7 +263,7 @@ details[open]:not(.menu) summary::after{background:linear-gradient(var(--tinta),
 .mov .surge.vis{animation:entra .6s calc(var(--i,0)*90ms) var(--suave) backwards}
 /* celular e tablet: as entradas so clareiam, nada se desloca durante a rolagem */
 @media (max-width:1040px),(pointer:coarse){.mov .surge.vis{animation-name:clareia}
-.voo img,.entra .raios{animation:none}}
+.entra .raios{animation:none}}
 @keyframes clareia{from{opacity:0}}
 
 @media (min-width:1041px){
@@ -296,6 +293,7 @@ h1>*{margin:calc(-85*var(--u)) 0 0 calc(-88*var(--u))}
 .hero .btn .ic{width:26px;height:26px}
 .ver{font-size:18px;gap:6px;padding:8px 0 4px}.ver .ic{width:19px;height:19px}
 .cena{position:relative;left:auto;width:min(100%,680px);margin:22px auto 0}
+.cena .mv{left:3.500%;width:94%;top:12.500%}
 .nav,.insc{display:none}.menu{display:block}.topo .vaz{margin-left:auto}}
 @media (max-width:1040px){
 .wrap{width:min(100% - 48px,860px)}
@@ -381,3 +379,35 @@ body{font-size:17px}
 .reel a:focus-visible{outline-color:var(--roy)}
 @media (max-width:1040px){.videos{grid-template-columns:repeat(2,minmax(0,1fr))}.videos .cab{grid-column:1/-1;margin-bottom:10px}}
 @media (max-width:760px){.videos{grid-template-columns:minmax(0,440px);justify-content:center}}
+/* logo viva (inicio e rodape): letras entram uma a uma, o mascote chega voando e da o soco; marca.js mexe capa e topete.
+   So transform e opacity, para nao tremer a rolagem; marca.js pausa fora da tela */
+.mv{position:relative;display:block;aspect-ratio:1617/871}
+.mv img{position:absolute;max-width:none;height:auto}
+.mv-letras{position:absolute;inset:0;display:block}
+.mv-heroi{position:absolute;display:block}
+.mv-heroi>span{position:relative;display:block}
+.mv-heroi img{position:static;width:100%}
+.mv-heroi canvas{position:absolute;left:-9.276%;top:-5.780%;width:118.553%;height:111.561%;pointer-events:none}
+.mv-heroi .vivo img{opacity:0}
+.mv-impacto{position:absolute;left:58%;top:10%;width:21%;overflow:visible;opacity:0}
+.mv-impacto path{fill:none;stroke:var(--am);stroke-width:13;stroke-linecap:round}
+.mv-brilho{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(img/logo-mascara.webp) 0 0/100% 100% no-repeat;mask:url(img/logo-mascara.webp) 0 0/100% 100% no-repeat}
+.mv-brilho::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:16%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);opacity:0;transform:translateX(-150%) skewX(-20deg)}
+.mov .mv:not(.entrou) .mv-letras,.mov .mv:not(.entrou) .mv-heroi{opacity:0}
+.entrou .mv-r{transform-origin:40% 60%;animation:mv-cai .55s .25s cubic-bezier(.2,1.300,.4,1) both}
+.entrou .mv-s{animation:mv-desliza .6s .5s cubic-bezier(.2,1.200,.4,1) both}
+.entrou .mv-a{transform-origin:0 100%;animation:mv-placa .5s .85s cubic-bezier(.2,1.400,.4,1) both}
+.entrou .mv-heroi{animation:mv-voa .8s 1.05s cubic-bezier(.3,.7,.3,1) both}
+.entrou .mv-heroi>span{animation:mv-flutua 2.600s 2.100s ease-in-out infinite alternate}
+.entrou .mv-letras{transform-origin:70% 40%;animation:mv-soco .5s 1.650s ease-out}
+.entrou .mv-impacto{animation:mv-estala .5s 1.620s ease-out both}
+.entrou .mv-brilho::before{animation:mv-brilha 6s 2.200s ease-in-out infinite}
+.mv.fora *,.mv.fora ::before{animation-play-state:paused!important}
+@keyframes mv-cai{from{opacity:0;transform:scale(1.500) rotate(-6deg)}40%{opacity:1}}
+@keyframes mv-desliza{from{opacity:0;transform:translateX(-22%) skewX(12deg)}45%{opacity:1}}
+@keyframes mv-placa{from{opacity:0;transform:rotate(14deg) scale(.6)}45%{opacity:1}}
+@keyframes mv-voa{from{opacity:0;transform:translate(45%,60%) rotate(18deg) scale(.7)}35%{opacity:1}75%{transform:translate(-4%,-3%) rotate(-4deg)}to{transform:none}}
+@keyframes mv-soco{0%{transform:none}25%{transform:translateX(-1.200%) rotate(-1.200deg)}60%{transform:translateX(.4%) rotate(.4deg)}to{transform:none}}
+@keyframes mv-estala{0%{opacity:0;transform:scale(.3)}35%{opacity:1}to{opacity:0;transform:scale(1.250)}}
+@keyframes mv-flutua{from{transform:none}to{transform:translate(.8%,-2.200%) rotate(1.200deg)}}
+@keyframes mv-brilha{0%{opacity:1;transform:translateX(-150%) skewX(-20deg)}26%,100%{opacity:1;transform:translateX(720%) skewX(-20deg)}}
