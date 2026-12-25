@@ -130,9 +130,7 @@ h1 span{white-space:nowrap;transform-origin:0 100%}
 .card p{max-width:34ch;margin:7px auto 0;padding:0 10px;font-size:16.500px;font-weight:600;line-height:1.45}
 .cartum{object-position:10% 50%}
 .pub h3{margin-top:12px;font-size:clamp(28px,2.500vw,36px);transform:skewX(-8deg)}
-.pub .jan img{aspect-ratio:826/598}
-.criancas .jan{overflow:visible;margin-top:-4.840%}
-.criancas .jan img{aspect-ratio:826/638;border-radius:0 0 12px 12px}
+.pub .jan img{aspect-ratio:4/3}
 .pub ul{margin:16px 17px 0;border-top:2px solid #e2e8f8}
 .pub li{padding:9px 0;border-bottom:1px solid #e2e8f8;color:var(--tinta);font-size:16px;font-weight:800;line-height:1.35}
 .pub li:last-child{border:0;padding-bottom:0}
@@ -257,7 +255,7 @@ details[open]:not(.menu) summary::after{background:linear-gradient(var(--tinta),
 .btn:hover{background:#ffdf4d;transform:translateY(-2px);box-shadow:0 7px 0 -2px rgba(3,10,48,.55)}
 .topo .vaz:hover{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 2px #fff}
 .card:hover{transform:translateY(-6px);box-shadow:0 4px 8px rgba(3,10,48,.2),0 24px 44px rgba(3,10,48,.36)}
-.card:not(.criancas):hover .jan img,.trilho .z:hover img{transform:scale(1.040)}
+.card:hover .jan img,.trilho .z:hover img{transform:scale(1.040)}
 .setas button:not(:disabled):hover,#lupa button:hover{background:var(--am);color:var(--tinta)}
 .chip:hover{border-color:var(--roy)}
 .fab:hover{transform:scale(1.070)}}
@@ -369,3 +367,17 @@ body{font-size:17px}
 .recado :focus-visible{outline-color:var(--roy)}
 @media (max-width:359px){.topo .vaz{padding:0 9px;font-size:13px;white-space:nowrap}.topo .marca img{height:50px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* videos do Instagram: altura reservada (cabecalho e rodape do player + video 4:5), a pagina nao pula ao carregar */
+.videos{display:grid;grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);align-items:center}
+.videos .cab{margin:0}
+.videos .cab p{margin-top:18px}
+.videos .cab .btn{margin-top:26px}
+.reel{padding:7px 7px 22px;border-radius:18px;background:#fff;color:var(--corpo);box-shadow:var(--sombra);text-align:center}
+.tela{position:relative;overflow:hidden;height:0;padding-bottom:calc(125% + 212px);border-radius:12px;background:var(--gelo)}
+.tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel h3{margin-top:15px;color:var(--tinta);font-size:clamp(21px,1.800vw,25px);line-height:1.2;letter-spacing:-.02em}
+.reel p{margin:6px auto 0;padding:0 10px;font-size:16.500px;font-weight:600;line-height:1.45}
+.reel a{display:inline-block;margin-top:6px;padding:8px 0;color:var(--roy);font-size:16px;font-weight:800;text-underline-offset:4px}
+.reel a:focus-visible{outline-color:var(--roy)}
+@media (max-width:1040px){.videos{grid-template-columns:repeat(2,minmax(0,1fr))}.videos .cab{grid-column:1/-1;margin-bottom:10px}}
+@media (max-width:760px){.videos{grid-template-columns:minmax(0,440px);justify-content:center}}
