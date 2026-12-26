@@ -26,8 +26,18 @@ function foto(f, sizes) {
   const src = enderecoFoto(f?.src ?? '');
   if (!src) return '';
   const set = lista(f.srcset).filter(([s]) => enderecoFoto(s)).map(([s, w]) => `${s} ${num(w)}w`).join(', ');
-  const pos = /^\d{1,3}% \d{1,3}%$/.test(f.pos ?? '') ? ` style="object-position:${f.pos}"` : '';
+  const zoom = Math.min(3, Math.max(1, +f.zoom || 1)), ponto = /^\d{1,3}(\.\d)?% \d{1,3}(\.\d)?%$/.test(f.pos ?? '') ? f.pos : '';
+  // o ponto de origem do zoom e o mesmo do corte: assim a foto sempre cobre o quadro inteiro
+  const pos = ponto || zoom > 1 ? ` style="object-position:${ponto || '50% 50%'}${zoom > 1 ? `;transform-origin:${ponto || '50% 50%'};--zoom:${zoom}` : ''}"` : '';
   return `<img loading="lazy" decoding="async" src="${src}"${set ? ` srcset="${set}" sizes="${sizes}"` : ''} width="${num(f.w)}" height="${num(f.h)}" alt="${atr(f.alt)}"${f.classe === 'cartum' ? ' class="cartum"' : ''}${pos}>`;
+}
+
+export const FORMATOS = { pe: ['Em pé', 4 / 5], quadrado: ['Quadrado', 1], deitado: ['Deitado', 5 / 4] };
+const formato = q => (Object.hasOwn(FORMATOS, q?.formato ?? '') ? q.formato : 'pe');
+function quadro(q) {
+  const f = q?.foto, zoom = Math.min(3, Math.max(1, +f?.zoom || 1));
+  const im = f ? foto({ ...f, alt: f.alt || q.legenda || 'Desenho do professor' }, `${Math.round(500 * zoom)}px`) : '';
+  return `<li class="card obra ${formato(q)}"><figure>${im ? `<button type="button" class="z jan">${im}</button>` : '<div class="jan vazio" aria-hidden="true"><svg><use href="#lap"/></svg></div>'}<figcaption>${im ? txt(q.legenda) : 'Em breve'}</figcaption></figure></li>`;
 }
 
 export function montar(modelo, d) {
@@ -46,6 +56,8 @@ export function montar(modelo, d) {
   const zoom = f => `<button type="button" class="z">${f}</button>`;
   const cartoes = its => its.map(i => `<li class="card surge"><figure><button type="button" class="z jan">${foto(i.foto, '(max-width:1040px) 46vw, 400px')}</button><figcaption>${txt(i.legenda)}</figcaption></figure></li>`).join('');
   const chips = its => lista(its).filter(Boolean).map(o => `<button type="button" class="chip" aria-pressed="false">${txt(o)}</button>`).join('');
+  const quadros = lista(ga.quadros).filter(q => ga.vazios !== false || enderecoFoto(q?.foto?.src ?? ''));
+  const seta = (ir, nome, p) => `<button type="button" data-ir="${ir}" aria-label="${nome}">${SETA(p)}</button>`;
   const obras = lista(ga.fotos).filter(f => enderecoFoto(f?.src ?? ''));
 
   const partes = {
@@ -72,7 +84,7 @@ export function montar(modelo, d) {
     }).join(''),
     'galeria-texto': `<h2>${marca(ga.titulo, su)}</h2><p>${txt(ga.texto)}</p>` + (perfis[0] ? `<a class="btn" href="https://www.instagram.com/${perfis[0].usuario}" ${FORA}>${IG}${txt(ga.botao)}</a>` : ''),
     'galeria-foto': obras[0] ? zoom(foto(obras[0], '(max-width:760px) calc(100vw - 40px), 560px')) : '',
-    'galeria-mais': obras.length > 1 ? `<ul class="cards gal mais" data-grupo>${cartoes(obras.slice(1).map(f => ({ foto: f, legenda: f.legenda })))}</ul>` : '',
+    'galeria-mais': quadros.length ? `<ul class="trilho quadros" tabindex="0" aria-label="Desenhos do professor" data-grupo>${quadros.map(quadro).join('')}</ul><div class="setas">${seta(-1, 'Desenhos anteriores', 'M20 12H5M11 5.500 4.500 12l6.500 6.500')}${seta(1, 'Próximos desenhos', 'M4 12h15M13 5.500 19.500 12 13 18.500')}</div>` : '',
     alunos: `<div class="cab"><h2>${marca(al.titulo)}</h2><p>${txt(al.texto)}</p></div><ul class="cards gal" data-grupo>${cartoes(lista(al.itens))}</ul>`,
     'matricula-texto': `<h2>${marca(m.titulo, su)}</h2>${par(m.paragrafos)}`,
     'matricula-form': `<form id="matF" data-fone="${tel}">`,

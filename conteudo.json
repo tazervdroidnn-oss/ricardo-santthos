@@ -5,10 +5,6 @@
    {
     "nome": "Prof. Ricardo",
     "usuario": "ricardosantthos_professor"
-   },
-   {
-    "nome": "Villa da Arte",
-    "usuario": "villadaarte"
    }
   ],
   "escola": "Escola de Desenho e Artes",
@@ -477,6 +473,39 @@
     "w": 758,
     "h": 758,
     "alt": "Professor desenhando à mesa, com um retrato a grafite de um homem barbudo no cavalete"
+   }
+  ],
+  "vazios": true,
+  "quadros": [
+   {
+    "foto": null,
+    "legenda": "",
+    "formato": "pe"
+   },
+   {
+    "foto": null,
+    "legenda": "",
+    "formato": "pe"
+   },
+   {
+    "foto": null,
+    "legenda": "",
+    "formato": "pe"
+   },
+   {
+    "foto": null,
+    "legenda": "",
+    "formato": "pe"
+   },
+   {
+    "foto": null,
+    "legenda": "",
+    "formato": "pe"
+   },
+   {
+    "foto": null,
+    "legenda": "",
+    "formato": "pe"
    }
   ]
  },

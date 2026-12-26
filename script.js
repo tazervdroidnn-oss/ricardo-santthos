@@ -41,31 +41,34 @@ if (window.IntersectionObserver && !calmo) {
 const topo = document.querySelector('.topo');
 addEventListener('scroll', () => topo.classList.toggle('rolou', scrollY > 10), { passive: true });
 
-// carrossel: rolagem nativa (toque), setas e arrastar com o mouse
-const trilho = document.querySelector('.trilho');
-const setas = [...document.querySelectorAll('.setas button')];
-const pontas = () => {
-  setas[0].disabled = trilho.scrollLeft < 8;
-  setas[1].disabled = trilho.scrollLeft > trilho.scrollWidth - trilho.clientWidth - 8;
-};
-setas.forEach(b => b.addEventListener('click', () => trilho.scrollBy({ left: b.dataset.ir * trilho.clientWidth * .7, behavior: calmo ? 'auto' : 'smooth' })));
-trilho.addEventListener('scroll', pontas, { passive: true });
-new ResizeObserver(pontas).observe(trilho);
+// carrosseis: rolagem nativa (toque), setas e arrastar com o mouse
 let puxando = null, arrastou = false;
-trilho.addEventListener('pointerdown', e => {
-  arrastou = false;
-  if (e.pointerType === 'mouse' && e.button === 0) puxando = { x: e.clientX, s: trilho.scrollLeft };
+addEventListener('pointerdown', () => { arrastou = false; }, true);
+document.querySelectorAll('.trilho').forEach(trilho => {
+  const setas = [...trilho.closest('section').querySelectorAll('.setas button')];
+  const pontas = () => {
+    const sobra = trilho.scrollWidth - trilho.clientWidth;
+    setas[0].parentElement.hidden = sobra < 8;
+    setas[0].disabled = trilho.scrollLeft < 8;
+    setas[1].disabled = trilho.scrollLeft > sobra - 8;
+  };
+  setas.forEach(b => b.addEventListener('click', () => trilho.scrollBy({ left: b.dataset.ir * trilho.clientWidth * .7, behavior: calmo ? 'auto' : 'smooth' })));
+  trilho.addEventListener('scroll', pontas, { passive: true });
+  new ResizeObserver(pontas).observe(trilho);
+  trilho.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button === 0) puxando = { trilho, x: e.clientX, s: trilho.scrollLeft };
+  });
+  trilho.addEventListener('dragstart', e => e.preventDefault());
 });
 addEventListener('pointermove', e => {
   if (!puxando) return;
   const d = e.clientX - puxando.x;
-  if (Math.abs(d) > 6) { arrastou = true; trilho.classList.add('puxa'); }
-  if (arrastou) trilho.scrollLeft = puxando.s - d;
+  if (Math.abs(d) > 6) { arrastou = true; puxando.trilho.classList.add('puxa'); }
+  if (arrastou) puxando.trilho.scrollLeft = puxando.s - d;
 });
-const solta = () => { puxando = null; trilho.classList.remove('puxa'); };
+const solta = () => { puxando?.trilho.classList.remove('puxa'); puxando = null; };
 addEventListener('pointerup', solta);
 addEventListener('pointercancel', solta);
-trilho.addEventListener('dragstart', e => e.preventDefault());
 
 // ampliar fotos
 const lupa = document.getElementById('lupa');

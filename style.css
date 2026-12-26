@@ -405,4 +405,20 @@ body{font-size:17px}
 @keyframes mv-estala{0%{opacity:0;transform:scale(.3)}35%{opacity:1}to{opacity:0;transform:scale(1.250)}}
 @keyframes mv-flutua{from{transform:none}to{transform:translate(.8%,-2.200%) rotate(1.200deg)}}
 @keyframes mv-brilha{0%{opacity:1;transform:translateX(-150%) skewX(-20deg)}26%,100%{opacity:1;transform:translateX(720%) skewX(-20deg)}}
-.gal.mais{margin-top:clamp(28px,3.5vw,48px)}
+/* quadros do professor */
+.setas[hidden]{display:none}
+.quadros{--alto:clamp(300px,31vw,430px);gap:clamp(14px,1.7vw,24px);margin-top:clamp(32px,4vw,56px);padding:4px 4px 34px;scroll-padding-inline:4px}
+.quadros .obra{padding:10px 10px 15px;transform:none}
+.quadros .jan{height:var(--alto);width:auto;aspect-ratio:4/5;border:0;border-radius:10px}
+.quadros .quadrado .jan{aspect-ratio:1}.quadros .deitado .jan{aspect-ratio:5/4}
+.quadros .jan img{width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;transform:scale(var(--zoom,1))}
+.quadros .card:hover .jan img,.quadros .z:hover img{transform:scale(calc(var(--zoom,1)*1.04))}
+.quadros figcaption{width:0;min-width:100%;min-height:1.3em;margin-top:12px;color:var(--tinta);font-size:17px;font-weight:900;line-height:1.3}
+.quadros .vazio{display:grid;place-items:center;border:2px dashed #b9c6ea;background:var(--gelo)}
+.quadros .vazio svg{width:34%;height:34%;opacity:.5}
+.quadros .vazio+figcaption{color:var(--corpo)}
+.quadros+.setas{justify-content:center}
+@media (max-width:760px){.quadros{--alto:min(88vw,360px)}.quadros .deitado .jan{height:auto;width:min(80vw,400px)}}
+.quadros .obra{background:#fff}
+.quadros .vazio{border-color:#9db0e6;background:linear-gradient(160deg,#fff,#dfe8ff)}
+.quadros .vazio svg{width:52%;opacity:.85;transform:rotate(-24deg)}

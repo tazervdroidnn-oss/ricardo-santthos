@@ -1,4 +1,4 @@
-import { montar, completar, video, fone } from '/montar.mjs';
+import { montar, completar, video, fone, FORMATOS } from '/montar.mjs';
 
 const URL_BANCO = 'https://ramflmqefhcwofwjayyk.supabase.co';
 const CHAVE = 'sb_publishable_CvTxfbjPS9DGS9LyyEh7VQ_tJNp9VRq'; // chave publica; quem protege os dados sao as regras do banco
@@ -67,7 +67,9 @@ const SECOES = {
   professor: { nome: 'Professor', dica: 'Os botões do Instagram ficam em Contato e dados.', campos: [F(), T('chamada', 'Chamada acima do nome'), T('nome', 'Nome'), L('paragrafos', 'Apresentação', 'Adicionar parágrafo', '', true)] },
   videos: { nome: 'Vídeos', campos: [titulo, A('texto', 'Texto de abertura'), T('botao', 'Texto do botão do WhatsApp'),
     I('itens', 'Vídeos', 'Adicionar vídeo', { link: '', titulo: '', texto: '' }, [{ tipo: 'video', k: 'link', rotulo: 'Link do vídeo no Instagram' }, T('titulo', 'Título'), A('texto', 'Descrição')], 'titulo')] },
-  galeria: { nome: 'Desenhos do professor', campos: [titulo, A('texto', 'Texto'), T('botao', 'Texto do botão do Instagram'), { tipo: 'fotos', k: 'fotos', rotulo: 'Fotos', dica: 'A primeira aparece em destaque. As outras ficam em quadros logo abaixo.', legenda: true }] },
+  galeria: { nome: 'Desenhos do professor', campos: [titulo, A('texto', 'Texto'), T('botao', 'Texto do botão do Instagram'), { tipo: 'destaque', k: 'fotos', rotulo: 'Foto em destaque' },
+    { tipo: 'quadros', k: 'quadros', rotulo: 'Quadros da galeria', dica: 'Abra um quadro para colocar a foto e ajustar o enquadramento. No site, eles passam para o lado.' },
+    { tipo: 'liga', k: 'vazios', rotulo: 'Mostrar no site os quadros sem foto, com “Em breve”' }] },
   'galeria-alunos': { nome: 'Desenhos dos alunos', campos: [titulo, A('texto', 'Texto de abertura'), { tipo: 'fotos', k: 'itens', rotulo: 'Desenhos', legenda: true, dentro: true }] },
   matricula: { nome: 'Inscrição', campos: [titulo, L('paragrafos', 'Textos', 'Adicionar parágrafo', '', true), L('quem', 'Opções de “Quem vai estudar?”', 'Adicionar opção'), L('aprender', 'Opções de “O que quer aprender?”', 'Adicionar opção'), L('nivel', 'Opções de “Como está o desenho hoje?”', 'Adicionar opção')] },
   duvidas: { nome: 'Dúvidas', campos: [titulo, T('texto', 'Frase antes do link'), T('botao', 'Texto do link do WhatsApp'),
@@ -150,7 +152,7 @@ function campo(def, o) {
       } }), erro);
     }
     case 'perfil': {
-      const erro = el('span', { class: 'erro', hidden: true }, 'Use só o nome do usuário, como villadaarte.');
+      const erro = el('span', { class: 'erro', hidden: true }, 'Use só o nome do usuário, como ricardosantthos_professor.');
       return rotulado(def, el('input', { type: 'text', autocapitalize: 'none', value: v ?? '', onchange: e => {
         const u = e.target.value.trim().replace(/^.*instagram\.com\//, '').replace(/[/?].*$/, '').replace(/^@/, '');
         erro.hidden = /^[\w.]{1,30}$/.test(u);
@@ -165,6 +167,9 @@ function campo(def, o) {
     case 'foto': return el('div', { class: 'c' }, el('span', {}, def.rotulo), campoFoto(o, def.k));
     case 'fotos': return campoFotos(def, o);
     case 'itens': return campoItens(def, o);
+    case 'destaque': return el('div', { class: 'c' }, el('span', {}, def.rotulo), campoFoto(o[def.k] ??= [], 0));
+    case 'quadros': return campoQuadros(def, o);
+    case 'liga': return el('label', { class: 'liga' }, el('input', { type: 'checkbox', checked: v !== false, onchange: e => grava(e.target.checked) }), def.rotulo);
   }
 }
 
@@ -222,6 +227,70 @@ function campoFotos(def, o) {
   desenhar();
   return el('div', { class: 'c', role: 'group', 'aria-label': def.rotulo }, el('span', {}, def.rotulo), def.dica ? el('span', { class: 'dica' }, def.dica) : null, corpo,
     el('div', {}, botaoEnviar('Adicionar fotos', true, nova => { lista.push(def.dentro ? { foto: nova, legenda: '' } : nova); mudou(); desenhar(); })));
+}
+
+function campoQuadros(def, o) {
+  const lista = o[def.k] ??= [], corpo = el('div', { class: 'itens' });
+  const desenhar = aberto => corpo.replaceChildren(...lista.map((q, i) => cartao(lista, i, desenhar, {
+    nome: () => q.legenda || `Quadro ${i + 1}${q.foto ? '' : ' (sem foto)'}`, foto: q.foto, aberto: aberto === i,
+    campos: () => [enquadrar(q, () => desenhar(i)), campo(T('legenda', 'Legenda embaixo da foto'), q), q.foto ? campo(T('alt', 'Descrição da foto', 'Para quem não enxerga e para o Google.'), q.foto) : null].filter(Boolean) })));
+  desenhar();
+  const novo = foto => { lista.push({ foto, legenda: '', formato: 'pe' }); };
+  return el('div', { class: 'c', role: 'group', 'aria-label': def.rotulo }, el('span', {}, def.rotulo), el('span', { class: 'dica' }, def.dica), corpo,
+    el('div', { class: 'grade' },
+      botaoEnviar('Enviar várias fotos', true, nova => { const livre = lista.find(q => !q.foto); if (livre) livre.foto = nova; else novo(nova); mudou(); desenhar(); }),
+      el('button', { type: 'button', class: 'b', onclick: () => { novo(null); mudou(); desenhar(lista.length - 1); } }, 'Adicionar quadro')));
+}
+
+/* enquadramento: o quadro daqui tem o mesmo formato e o mesmo corte do site */
+function enquadrar(q, refazer) {
+  const trocar = rotulo => botaoEnviar(rotulo, false, n => { q.foto = n; mudou(); refazer(); });
+  const f = q.foto;
+  if (!f) return el('div', {}, trocar('Escolher foto'));
+  const limite = (v, a, b) => Math.max(a, Math.min(b, v));
+  let [x, y] = (f.pos || '50% 50%').split(' ').map(parseFloat), z = limite(+f.zoom || 1, 1, 3);
+  const im = el('img', { src: caminho(f.src), alt: '', draggable: 'false' }), dedos = new Map();
+  const barra = el('input', { type: 'range', min: '100', max: '300', step: '1', 'aria-label': 'Aproximar a foto', oninput: e => { z = e.target.value / 100; aplica(); mudou(); } });
+  const quadro = el('div', { class: 'quadro', tabindex: '0', role: 'group', 'aria-label': 'Enquadramento da foto. Use as setas do teclado para mover.' }, im);
+  const aplica = () => {
+    x = limite(Math.round(x * 10) / 10, 0, 100); y = limite(Math.round(y * 10) / 10, 0, 100); z = Math.round(limite(z, 1, 3) * 100) / 100;
+    f.pos = `${x}% ${y}%`; f.zoom = z;
+    im.style.objectPosition = im.style.transformOrigin = f.pos;
+    im.style.transform = `scale(${z})`;
+    barra.value = z * 100;
+  };
+  // arrasta a foto na mesma medida do dedo
+  const move = (dx, dy) => {
+    const L = quadro.clientWidth, A = quadro.clientHeight, e = Math.max(L / f.w, A / f.h) * z, sx = f.w * e - L, sy = f.h * e - A;
+    if (sx > 1) x = limite(x - dx / sx * 100, 0, 100);
+    if (sy > 1) y = limite(y - dy / sy * 100, 0, 100);
+  };
+  const abertura = () => { const [a, b] = [...dedos.values()]; return b ? Math.hypot(a.x - b.x, a.y - b.y) : 0; };
+  quadro.addEventListener('pointerdown', e => { if (e.button) return; quadro.setPointerCapture(e.pointerId); dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+  quadro.addEventListener('pointermove', e => {
+    const d = dedos.get(e.pointerId);
+    if (!d) return;
+    const antes = abertura(), n = dedos.size, dx = e.clientX - d.x, dy = e.clientY - d.y;
+    d.x = e.clientX; d.y = e.clientY;
+    if (antes) z = limite(z * abertura() / antes, 1, 3);
+    // sem arredondar aqui, para movimentos lentos nao se perderem
+    move(dx / n, dy / n);
+    const [gx, gy] = [x, y]; aplica(); x = gx; y = gy;
+  });
+  const solta = e => { if (dedos.delete(e.pointerId)) { aplica(); mudou(); } };
+  quadro.addEventListener('pointerup', solta);
+  quadro.addEventListener('pointercancel', solta);
+  quadro.addEventListener('keydown', e => { const d = { ArrowLeft: [10, 0], ArrowRight: [-10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key]; if (!d) return; e.preventDefault(); move(...d); aplica(); mudou(); });
+  const botoes = Object.entries(FORMATOS).map(([id, [nome, razao]]) => el('button', { type: 'button', class: 'b', onclick: () => { q.formato = id; forma(); mudou(); } , 'data-f': id, 'data-r': String(razao) }, nome));
+  const forma = () => botoes.forEach(b => { const sim = b.dataset.f === (q.formato || 'pe'); b.setAttribute('aria-pressed', sim); if (sim) quadro.style.aspectRatio = b.dataset.r; });
+  const p = f.pos, zz = f.zoom; aplica(); if (p == null) delete f.pos; if (zz == null) delete f.zoom; // abrir nao conta como mudanca
+  forma();
+  return el('div', { class: 'enquadra' }, quadro, el('div', { class: 'cx' },
+    el('p', { class: 'dica' }, 'Arraste a foto para posicionar. Para aproximar, use a barra ou dois dedos. O que aparece aqui é o que aparece no site.'),
+    el('div', { class: 'c', role: 'group', 'aria-label': 'Formato do quadro' }, el('span', {}, 'Formato do quadro'), el('div', { class: 'grade formatos' }, botoes)),
+    el('label', { class: 'c' }, el('span', {}, 'Aproximar'), barra),
+    el('div', { class: 'grade' }, el('button', { type: 'button', class: 'b', onclick: () => { x = y = 50; z = 1; aplica(); mudou(); } }, 'Centralizar'), trocar('Trocar foto'),
+      el('button', { type: 'button', class: 'b ruim', onclick: () => { q.foto = null; mudou(); refazer(); aviso('Foto retirada.', { acao: 'Desfazer', fazer: () => { q.foto = f; mudou(); refazer(); } }); } }, 'Tirar foto'))));
 }
 
 /* ---------- fotos ---------- */
